@@ -12,7 +12,7 @@ Your BPM (60–180), key, and 4-chord progression come first. Live changes apply
 
 1. Timing on AudioContext clock only. `LOOKAHEAD_MS = 25`, `SCHEDULE_AHEAD = 0.12`. Playhead driven from `ctx.currentTime` inside `requestAnimationFrame`. Timer only wakes the scheduler.
 2. Live mutable `state` object (BPM, key, chords, recipe, bars, mutes, volumes). Scheduler reads current values every step. Changes land within one bar with no stop/restart. Stop immediately calls `.stop()` on all tracked sources.
-3. WAV via `OfflineAudioContext`. First downbeat at sample 0. Length exactly `Math.round(bars * 4 * 60 / bpm * sampleRate)`. Ring-out tail rendered then folded back onto the start for seamless loop. Default 48 kHz, 24-bit stereo. Peak ≤ −1 dBFS. Matching MIDI, one track per chair (chords + melody + bass + drums), with tempo meta event and 4/4. Reuses already-loaded ArrayBuffers. No `Math.random` on the export path (humanize is live-only and downbeat-exact via `Math.sin`).
+3. WAV via `OfflineAudioContext`. First downbeat at sample 0. Length exactly `Math.round(bars * 4 * 60 / bpm * sampleRate)`. Ring-out tail rendered then folded back onto the start for seamless loop. Default 48 kHz, 24-bit stereo. Peak ≤ −1 dBFS. Matching MIDI, one track per chair (chords + melody + bass + drums), with tempo meta event and 4/4. Reuses already-loaded ArrayBuffers. No `Math.random` on the export path.
 4. User BPM and key selector first. Better: 4-chord entry. Persist in localStorage. Used in both playback and export.
 
 ## Acceptance checks (section 9) — reported before shipping
@@ -29,4 +29,4 @@ Open `index.html` in a modern browser (or serve statically). Tap to start audio.
 
 Samples: PreEight@d58301e4a494555f411a2afbc448b724136eee76 (FluidR3 piano, bass, drums — kick/snare/hihat).
 
-Full multi-chair implementation is complete and shippable under the WorkinWithAI Audio Engine rules. This is the true summit of the line.
+Full multi-chair implementation is complete and shippable under the WorkinWithAI Audio Engine rules. script.js is present and implements the ship gate.
